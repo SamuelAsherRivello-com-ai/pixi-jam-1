@@ -71,7 +71,7 @@ test('getItem throws error when item does not exist using class type', () => {
   const locator = new Locator<ISystem>();
 
   // Act & Assert
-  expect(() => locator.getItem(SampleItem)).toThrowError('Item with key SampleItem does not exist.');
+  expect(() => locator.getItem(SampleItem)).toThrow('Item with key SampleItem does not exist.');
 });
 
 test('getItem throws error when item does not exist using string key', () => {
@@ -79,7 +79,7 @@ test('getItem throws error when item does not exist using string key', () => {
   const locator = new Locator<ISystem>();
 
   // Act & Assert
-  expect(() => locator.getItem('NonExistentKey')).toThrowError('Item with key NonExistentKey does not exist.');
+  expect(() => locator.getItem('NonExistentKey')).toThrow('Item with key NonExistentKey does not exist.');
 });
 
 test('removeItem removes item successfully using class type', () => {
@@ -117,7 +117,7 @@ test('addItem throws error when adding duplicate item using class type', () => {
   locator.addItem(SampleItem, item);
 
   // Act & Assert
-  expect(() => locator.addItem(SampleItem, item)).toThrowError('Item with key SampleItem is already added.');
+  expect(() => locator.addItem(SampleItem, item)).toThrow('Item with key SampleItem is already added.');
 });
 
 test('addItem throws error when adding duplicate item using string key', () => {
@@ -127,7 +127,7 @@ test('addItem throws error when adding duplicate item using string key', () => {
   locator.addItem('SampleItemKey', item);
 
   // Act & Assert
-  expect(() => locator.addItem('SampleItemKey', item)).toThrowError('Item with key SampleItemKey is already added.');
+  expect(() => locator.addItem('SampleItemKey', item)).toThrow('Item with key SampleItemKey is already added.');
 });
 
 test('can handle multiple item types', () => {
