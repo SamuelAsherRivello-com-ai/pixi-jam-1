@@ -1,6 +1,6 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
-import HtmlWebpackPlugin from 'html-webpack-plugin';
+import HtmlPagePlugin from './html-page-plugin.js';
 import CopyWebpackPlugin from 'copy-webpack-plugin';
 import { BundleAnalyzerPlugin } from 'webpack-bundle-analyzer';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
@@ -10,10 +10,7 @@ const __dirname = path.dirname(__filename);
 
 export default (env) => {
   const plugins = [
-    new HtmlWebpackPlugin({
-      template: './public/index.html',
-      inject: 'body',
-    }),
+    new HtmlPagePlugin(),
     new CopyWebpackPlugin({
       patterns: [{ from: 'assets', to: 'assets' }],
     }),
